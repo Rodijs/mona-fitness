@@ -21,18 +21,6 @@ export default function FeaturedOn() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <a href="https://startupfa.me/s/mona?utm_source=mona.fitness" target="_blank"><img src="https://startupfa.me/badges/featured-badge-small.webp" alt="MONA - Featured on Startup Fame" width="224" height="36" /></a>
           </li>
-          <li className={`${BADGE_ITEM} [&_img]:!h-9 [&_img]:!w-auto`}>
-            {/* Launch Llama's badge, with its inline styles turned into JSX. */}
-            <span style={{ display: "inline-block", textAlign: "center", fontFamily: "system-ui,sans-serif", lineHeight: 1 }}>
-              <a href="https://tools.launchllama.co/products/mona-fitness" target="_blank" rel="noopener noreferrer" style={{ display: "block", lineHeight: 0 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://tools.launchllama.co/featured-badge.png?v=2" alt="Launch Llama Tools" width="200" height="52" style={{ display: "block", border: 0 }} />
-              </a>
-              <a href="https://mcpshelf.co/?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: "-2px", paddingTop: 0, fontSize: "7px", fontWeight: 600, color: "#888", textDecoration: "none", lineHeight: 1, letterSpacing: "0.02em" }}>
-                Launch your MCP
-              </a>
-            </span>
-          </li>
         </ul>
       </div>
     </section>
