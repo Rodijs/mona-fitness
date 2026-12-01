@@ -33,6 +33,13 @@ export default function FeaturedOn() {
               </a>
             </span>
           </li>
+          <li className={`${BADGE_ITEM} [&_img]:h-9 [&_img]:w-auto [&_img]:object-contain`}>
+            {/* SaaSHub's badge, with its inline style turned into JSX. */}
+            <a href="https://www.saashub.com/mona-fitness?utm_source=badge&utm_campaign=badge&utm_content=mona-fitness&badge_variant=color&badge_kind=approved" target="_blank">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="MONA Fitness badge" style={{ maxWidth: "150px" }} />
+            </a>
+          </li>
         </ul>
       </div>
     </section>
