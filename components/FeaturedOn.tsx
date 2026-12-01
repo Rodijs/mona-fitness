@@ -19,7 +19,7 @@ export default function FeaturedOn() {
           <li className={`${BADGE_ITEM} [&_img]:h-7 [&_img]:w-auto`}>
             {/* Badge markup is the provider's, kept unchanged. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <a href="https://startupfa.me/s/mona?utm_source=mona.fitness" target="_blank"><img src="https://startupfa.me/badges/featured-badge-small.webp" alt="MONA - Featured on Startup Fame" width="224" height="36" /></a>
+            <a href="https://startupfa.me/s/mona?utm_source=mona.fitness" target="_blank"><img src="https://startupfa.me/images/logo.svg" alt="Startup Fame" width="208" height="36" /></a>
           </li>
           <li className={`${BADGE_ITEM} [&_img]:!h-9 [&_img]:!w-auto`}>
             {/* Launch Llama's badge, with its inline styles turned into JSX. */}
