@@ -16,8 +16,12 @@ export default function FeaturedOn() {
           Featured on
         </h2>
         <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-          <li className={`${BADGE_ITEM} [&_img]:h-7 [&_img]:w-auto`}>
-            {/* Badge markup is the provider's, kept unchanged. */}
+          <li
+            className={`${BADGE_ITEM} [&_a]:flex [&_a]:h-9 [&_a]:items-center [&_a]:rounded-[10px] [&_a]:border-2 [&_a]:border-[#2f2f2f] [&_a]:bg-white [&_a]:px-3 [&_img]:h-[22px] [&_img]:w-auto`}
+          >
+            {/* Badge markup is the provider's, kept unchanged. Their logo has
+                dark lettering, so it sits on a white block the same height
+                and shape as the other badges. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <a href="https://startupfa.me/s/mona?utm_source=mona.fitness" target="_blank"><img src="https://startupfa.me/images/logo.svg" alt="Startup Fame" width="208" height="36" /></a>
           </li>
