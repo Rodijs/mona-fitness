@@ -49,7 +49,7 @@ export default function FeaturedOn() {
                 on" in the picture). */}
             <a href="https://althunt.io/compare/mona-fitness-vs-gymrat" target="_blank" rel="noopener">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://althunt.io/api/badge/mona-fitness-vs-gymrat.svg?style=featured&theme=dark" alt="Featured on AltHunt" width="168" height="36" />
+              <img src="https://althunt.io/api/badge/mona-fitness-vs-gymrat.svg?style=featured&theme=light" alt="Featured on AltHunt" width="168" height="36" />
             </a>
           </li>
         </ul>
