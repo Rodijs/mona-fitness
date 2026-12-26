@@ -2,7 +2,6 @@
 
 import { getImageProps } from "next/image";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { HeroWidgetsFloating, HeroWidgetsRow } from "./HeroWidgets";
 
 /** MONA on the App Store (Apple ID 6832727367) — live since 27 Dec 2026. */
 export const APP_STORE_URL = "https://apps.apple.com/app/id6832727367";
@@ -93,8 +92,6 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/25 to-black/55" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-black/20 to-black/55 [@media(min-width:1024px)_and_(min-aspect-ratio:3/2)]:to-black/25" />
-
-        <HeroWidgetsFloating />
 
         {/* content, centered */}
         <motion.div
@@ -189,7 +186,6 @@ export default function Hero() {
               </span>
             </motion.a>
             <p className="text-xs text-white/60">For iPhone · Free · English &amp; Latvian</p>
-            <HeroWidgetsRow />
           </motion.div>
         </motion.div>
 
