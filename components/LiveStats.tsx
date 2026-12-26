@@ -14,6 +14,7 @@ import {
 } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { LiveStats as Stats, MindStats } from "@/lib/liveStats";
+import { APP_STORE_URL } from "./Hero";
 
 const ACCENT = "#c8ff3d";
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -971,19 +972,10 @@ function MindWidget({ m, on }: { m: MindStats; on: boolean }) {
 
 // ------------------------------------------------------------------ section
 
-/** Green "Ready to Join?" button: glides up to the waitlist form in the hero
- *  and puts the cursor in the email field. */
+/** Green "Ready to Join?" button: opens MONA on the App Store (launch,
+ *  27 Dec 2026 — it used to glide up to the waitlist form). */
 function JoinCTA() {
   const reduce = useReducedMotion();
-  const go = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const target = document.getElementById("join");
-    if (!target) return; // plain #join link still works
-    e.preventDefault();
-    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-    const email = document.getElementById("email") as HTMLInputElement | null;
-    window.setTimeout(() => email?.focus({ preventScroll: true }), reduce ? 0 : 750);
-    history.replaceState(null, "", "#join");
-  };
   return (
     <motion.div
       className="mt-12 flex justify-center"
@@ -993,8 +985,9 @@ function JoinCTA() {
       transition={{ duration: 0.6, ease: EASE }}
     >
       <motion.a
-        href="#join"
-        onClick={go}
+        href={APP_STORE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         whileHover={reduce ? undefined : { y: -3, scale: 1.03 }}
         whileTap={{ scale: 0.97 }}
         className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-accent px-8 py-4 text-base font-extrabold tracking-tight text-black shadow-[0_14px_40px_-12px_rgba(200,255,61,0.75)] outline-none ring-accent/40 focus-visible:ring-4"
@@ -1009,10 +1002,10 @@ function JoinCTA() {
             transition={{ duration: 1.2, ease: "easeInOut", repeat: Infinity, repeatDelay: 3.2 }}
           />
         )}
-        <span className="relative">Ready to Join?</span>
+        <span className="relative">Get MONA — free</span>
         <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-black text-accent transition-transform duration-300 group-hover:-translate-y-0.5">
           <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden>
-            <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
       </motion.a>
