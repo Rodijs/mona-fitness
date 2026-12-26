@@ -4,7 +4,7 @@ import { getImageProps } from "next/image";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { HeroWidgetsFloating, HeroWidgetsRow } from "./HeroWidgets";
 
-/** MONA on the App Store (Apple ID 6832727367). */
+/** MONA on the App Store (Apple ID 6832727367) — live since 27 Dec 2026. */
 export const APP_STORE_URL = "https://apps.apple.com/app/id6832727367";
 
 // Hero photo. Phones and tablets get the original photo. Large landscape
