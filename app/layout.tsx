@@ -19,11 +19,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://mona.fitness"),
   title: "MONA — Move & Build Consistency",
   description:
-    "MONA turns everyday movement into a habit. Track your reps with AI, take on daily challenges, and see your progress — one workout at a time. Join the waitlist for early access.",
+    "MONA turns everyday movement into a habit. Track your reps with AI, take on daily challenges, and see your progress — one workout at a time. Free on the App Store.",
   openGraph: {
     title: "MONA — Move & Build Consistency",
     description:
-      "MONA turns everyday movement into a habit. Track your reps with AI, take on daily challenges, and see your progress — one workout at a time. Join the waitlist for early access.",
+      "MONA turns everyday movement into a habit. Track your reps with AI, take on daily challenges, and see your progress — one workout at a time. Free on the App Store.",
     url: "https://mona.fitness",
     siteName: "MONA",
     type: "website",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "MONA — Move & Build Consistency",
     description:
-      "MONA turns everyday movement into a habit. Track your reps with AI, take on daily challenges, and see your progress — one workout at a time. Join the waitlist for early access.",
+      "MONA turns everyday movement into a habit. Track your reps with AI, take on daily challenges, and see your progress — one workout at a time. Free on the App Store.",
   },
 };
 

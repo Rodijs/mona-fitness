@@ -1,17 +1,10 @@
 "use client";
 
 import { getImageProps } from "next/image";
-import { useEffect, useState } from "react";
 import { motion, type Variants } from "framer-motion";
-import EmailForm from "./EmailForm";
 
-function badgeText(count: number | null) {
-  if (!count || count <= 0) {
-    return "Now we are building the waitlist for early access.";
-  }
-  const noun = count === 1 ? "member" : "members";
-  return `Now we are building the waitlist for early access — join ${count} ${noun} already on the list.`;
-}
+/** MONA on the App Store (Apple ID 6832727367). */
+export const APP_STORE_URL = "https://apps.apple.com/app/id6832727367";
 
 // Hero photo. Phones and tablets get the original photo. Large landscape
 // screens (laptops, desktops) get a wider copy — soft, out-of-focus
@@ -56,19 +49,6 @@ const item: Variants = {
 };
 
 export default function Hero() {
-  const [count, setCount] = useState<number | null>(null);
-
-  useEffect(() => {
-    fetch("/api/waitlist-count")
-      .then((res) => res.json())
-      .then((data) => {
-        if (typeof data?.count === "number") setCount(data.count);
-      })
-      .catch(() => {
-        // Leave count as null — badge falls back to generic copy.
-      });
-  }, []);
-
   return (
     <section id="top" className="px-2 pt-2 sm:px-3 sm:pt-3">
       <div className="relative min-h-[92svh] overflow-hidden rounded-[24px] sm:min-h-[94svh] sm:rounded-[36px]">
@@ -106,7 +86,7 @@ export default function Hero() {
             variants={item}
             className="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium text-white/90 backdrop-blur-md"
           >
-            {badgeText(count)}
+            Now live on the App Store · Free on iPhone
           </motion.span>
 
           <motion.h1
@@ -136,10 +116,17 @@ export default function Hero() {
             id="join"
             className="mt-8 flex w-full flex-col items-center gap-3"
           >
-            <EmailForm variant="glass" onSubscribed={setCount} />
-            <p className="text-xs text-white/60">
-              No spam. Just one email when we launch.
-            </p>
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="hero-app-store"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-black shadow-[0_10px_40px_rgba(200,255,61,0.35)] transition hover:brightness-105 active:scale-[0.98] sm:text-base"
+            >
+              Download free on the App Store
+              <span aria-hidden="true">→</span>
+            </a>
+            <p className="text-xs text-white/60">For iPhone · No subscription</p>
           </motion.div>
         </motion.div>
       </div>
