@@ -1,17 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 import { appDisplay, appSans } from "@/app/fonts/app-fonts";
 
 // Small live cards around the hero text (launch, 27 Dec 2026), drawn like
 // MONA's own widgets: the camera counting push-ups, a move streak lighting
-// up day by day, and a GPS run ticking up. Each plays on a loop; with
-// "reduce motion" on they show their finished state and stay still.
+// up day by day, a GPS run drawing its route, and a friends' leaderboard
+// where "You" climbs from 3rd to 1st. Each plays on a loop; with "reduce
+// motion" on they show their finished state and stay still.
 //
-// Wide screens (xl+) get the three cards floating beside the text, clear of
-// the runner. Smaller screens get two compact cards in a row under the
-// button, where the hero has empty space.
+// Wide screens (xl+) get the four cards floating beside the text, clear of
+// the runner, drifting with the mouse at different depths. Smaller screens
+// get the four as a 2 × 2 grid of compact cards under the button.
 
 const LIME = "#C8FF3D";
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -56,6 +64,7 @@ function Float({ children, delay, className }: { children: React.ReactNode; dela
       transition={{ duration: 0.9, delay, ease: EASE }}
     >
       <motion.div
+        className="h-full"
         animate={reduce ? undefined : { y: [0, -8, 0] }}
         transition={{ duration: 5 + delay * 2, repeat: Infinity, ease: "easeInOut", delay: delay + 0.9 }}
       >
@@ -69,11 +78,11 @@ function RepCard({ compact = false }: { compact?: boolean }) {
   const reduce = useReducedMotion();
   const goal = 30;
   const n = useLoopCount(goal, 230, 2200, reduce);
-  const r = compact ? 22 : 27;
+  const r = compact ? 16 : 27;
   const c = 2 * Math.PI * r;
   const size = (r + 5) * 2;
   return (
-    <div className={`${card} flex items-center gap-3 ${compact ? "p-3 pr-4" : "p-4 pr-6"}`} data-testid="hero-widget-reps">
+    <div className={`${card} flex items-center ${compact ? "h-full w-full gap-2.5 p-3" : "gap-3 p-4 pr-6"}`} data-testid="hero-widget-reps">
       <div className="relative shrink-0" style={{ width: size, height: size }}>
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden>
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="5" />
@@ -96,10 +105,12 @@ function RepCard({ compact = false }: { compact?: boolean }) {
         </div>
       </div>
       <div className={appSans.className}>
-        <div className="text-[9px] font-medium uppercase tracking-[0.2em] text-white/50">{n >= goal ? "Goal reached" : "Counting"}</div>
+        <div className="text-[9px] font-medium uppercase tracking-[0.2em] text-white/50">
+          {compact ? "Camera" : n >= goal ? "Goal reached" : "Counting"}
+        </div>
         <div className={`font-medium text-white ${compact ? "text-[13px]" : "text-[15px]"}`}>Push-ups</div>
         <div className="text-[11px]" style={{ color: LIME }}>
-          Camera counts
+          {compact ? (n >= goal ? "Done!" : "counting…") : "Camera counts"}
         </div>
       </div>
     </div>
@@ -112,8 +123,8 @@ function StreakCard({ compact = false }: { compact?: boolean }) {
   const lit = useLoopCount(7, 420, 2600, reduce);
   const days = 11 + (lit >= 7 ? 1 : 0);
   return (
-    <div className={`${card} ${compact ? "p-3" : "p-4"}`} data-testid="hero-widget-streak">
-      <div className="flex items-start justify-between gap-4">
+    <div className={`${card} ${compact ? "h-full w-full p-3" : "p-4"}`} data-testid="hero-widget-streak">
+      <div className="flex items-start justify-between gap-2">
         <div className="leading-none">
           <motion.span
             key={days}
@@ -131,6 +142,7 @@ function StreakCard({ compact = false }: { compact?: boolean }) {
           width={compact ? 20 : 24}
           height={compact ? 20 : 24}
           aria-hidden
+          className="shrink-0"
           animate={reduce ? undefined : { scale: [1, 1.12, 1] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           style={{ filter: "drop-shadow(0 0 6px rgba(255,138,40,0.6))" }}
@@ -157,59 +169,189 @@ function StreakCard({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function RunCard() {
+function RunCard({ compact = false }: { compact?: boolean }) {
   const reduce = useReducedMotion();
   // 0.00 → 5.24 km in steps of 0.04 km.
   const steps = useLoopCount(131, 45, 2400, reduce);
+  const p = steps / 131;
   const km = (steps * 0.04).toFixed(2);
   return (
-    <div className={`${card} w-[230px] p-4`} data-testid="hero-widget-run">
-      <div className={`${appSans.className} flex items-center justify-between text-[9px] font-medium uppercase tracking-[0.2em] text-white/50`}>
-        <span>Morning run · GPS</span>
-        <span className="rounded-full px-2 py-0.5 text-[9px] tracking-normal" style={{ color: LIME, background: "rgba(200,255,61,0.12)" }}>
-          50 km
-        </span>
+    <div className={`${card} ${compact ? "h-full w-full p-3" : "w-[240px] p-4"}`} data-testid="hero-widget-run">
+      <div className={`${appSans.className} flex items-center justify-between gap-2 text-[9px] font-medium uppercase tracking-[0.2em] text-white/50`}>
+        <span>{compact ? "Run · GPS" : "Morning run · GPS"}</span>
+        {compact ? (
+          <Route p={p} className="h-[18px] w-[34px]" />
+        ) : (
+          <span className="rounded-full px-2 py-0.5 text-[9px] tracking-normal" style={{ color: LIME, background: "rgba(200,255,61,0.12)" }}>
+            50 km
+          </span>
+        )}
       </div>
-      <div className="mt-2 flex items-baseline gap-1.5">
-        <span className={`${appDisplay.className} text-[32px] font-semibold tabular-nums leading-none text-white`}>{km}</span>
-        <span className={`${appSans.className} text-[12px] text-white/60`}>km</span>
+      <div className="mt-2 flex items-end justify-between gap-2">
+        <div className="flex items-baseline gap-1.5">
+          <span className={`${appDisplay.className} font-semibold tabular-nums leading-none text-white ${compact ? "text-[24px]" : "text-[32px]"}`}>{km}</span>
+          <span className={`${appSans.className} text-[12px] text-white/60`}>km</span>
+        </div>
+        {!compact && <Route p={p} className="h-[34px] w-[64px]" />}
       </div>
       <div className="mt-3 h-[6px] overflow-hidden rounded-full bg-white/10">
-        <div
-          className="h-full rounded-full"
-          style={{ width: `${(steps / 131) * 64}%`, background: LIME, transition: "width 60ms linear" }}
-        />
+        <div className="h-full rounded-full" style={{ width: `${p * 64}%`, background: LIME, transition: "width 60ms linear" }} />
       </div>
     </div>
   );
 }
 
-/** Three cards floating beside the hero text — wide screens only. */
+function Route({ p, className }: { p: number; className: string }) {
+  return (
+    <svg viewBox="0 0 64 34" className={className} aria-hidden>
+      <path
+        d="M4 28 C 12 30, 14 14, 24 16 S 34 30, 42 22 S 50 6, 60 6"
+        fill="none"
+        stroke="rgba(255,255,255,0.12)"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M4 28 C 12 30, 14 14, 24 16 S 34 30, 42 22 S 50 6, 60 6"
+        fill="none"
+        stroke={LIME}
+        strokeWidth="3"
+        strokeLinecap="round"
+        pathLength={1}
+        strokeDasharray="1 1"
+        strokeDashoffset={1 - p}
+        style={{ filter: "drop-shadow(0 0 4px rgba(200,255,61,0.6))" }}
+      />
+    </svg>
+  );
+}
+
+type Racer = { name: string; reps: number; you?: boolean; tint: string };
+
+function LeaderCard({ compact = false }: { compact?: boolean }) {
+  const reduce = useReducedMotion();
+  // "You" goes 84 → 132 reps, passing Jonas (96) and Laura (120).
+  const step = useLoopCount(24, 160, 2600, reduce);
+  const racers: Racer[] = [
+    { name: "Laura", reps: 120, tint: "#C8FF3D" },
+    { name: "Jonas", reps: 96, tint: "#7DD3FC" },
+    { name: "You", reps: 84 + step * 2, you: true, tint: "#FFFFFF" },
+  ].sort((a, b) => b.reps - a.reps);
+  const rows = compact ? racers.slice(0, 3) : racers;
+  return (
+    <div className={`${card} ${compact ? "h-full w-full p-3" : "w-[250px] p-4"}`} data-testid="hero-widget-leaderboard">
+      <div className={`${appSans.className} text-[9px] font-medium uppercase tracking-[0.2em] text-white/50`}>
+        {compact ? "Leaderboard" : "Leaderboard · today"}
+      </div>
+      <ul className={`${appSans.className} mt-2 ${compact ? "space-y-1" : "space-y-1.5"}`}>
+        {rows.map((r, i) => (
+          <motion.li
+            key={r.name}
+            layout={!reduce}
+            transition={{ type: "spring", stiffness: 420, damping: 34 }}
+            className={`flex items-center gap-2 rounded-xl ${compact ? "px-1.5 py-1" : "px-2 py-1.5"} ${r.you ? "bg-[rgba(200,255,61,0.14)]" : ""}`}
+          >
+            <span className="w-3 text-[10px] tabular-nums text-white/45">{i + 1}</span>
+            <span
+              className={`flex shrink-0 items-center justify-center rounded-full text-[9px] font-semibold text-black ${compact ? "h-4 w-4" : "h-5 w-5"}`}
+              style={{ background: r.tint }}
+            >
+              {r.name[0]}
+            </span>
+            <span className={`${compact ? "text-[11px]" : "text-[13px]"} ${r.you ? "font-semibold text-white" : "text-white/80"}`}>{r.name}</span>
+            <span
+              className={`ml-auto tabular-nums ${compact ? "text-[11px]" : "text-[13px]"} font-semibold`}
+              style={{ color: r.you ? LIME : "rgba(255,255,255,0.85)" }}
+            >
+              {r.reps}
+            </span>
+            {i === 0 && !compact && (
+              <span aria-hidden className="text-[11px]">
+                👑
+              </span>
+            )}
+          </motion.li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Follows the mouse (−1…1 on each axis), springy; still for reduced motion
+ *  and on touch screens, where there is no mouse. */
+function usePointer(reduce: boolean | null) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  useEffect(() => {
+    if (reduce || !window.matchMedia("(pointer: fine)").matches) return;
+    const onMove = (e: PointerEvent) => {
+      x.set((e.clientX / window.innerWidth) * 2 - 1);
+      y.set((e.clientY / window.innerHeight) * 2 - 1);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [reduce, x, y]);
+  return {
+    x: useSpring(x, { stiffness: 60, damping: 18, mass: 0.6 }),
+    y: useSpring(y, { stiffness: 60, damping: 18, mass: 0.6 }),
+  };
+}
+
+/** A card layer that moves with the mouse; `depth` in px at the edge. */
+function Depth({ p, depth, children }: { p: { x: MotionValue<number>; y: MotionValue<number> }; depth: number; children: React.ReactNode }) {
+  const tx = useTransform(p.x, (v) => v * depth);
+  const ty = useTransform(p.y, (v) => v * depth);
+  return <motion.div style={{ x: tx, y: ty }}>{children}</motion.div>;
+}
+
+/** Four cards floating beside the hero text — wide screens only. */
 export function HeroWidgetsFloating() {
+  const reduce = useReducedMotion();
+  const p = usePointer(reduce);
   return (
     <div className="pointer-events-none absolute inset-0 z-[5] hidden xl:block" aria-hidden>
-      <Float delay={0.9} className="absolute left-[4%] top-[30%]">
-        <RepCard />
+      <Float delay={0.9} className="absolute left-[4%] top-[24%]">
+        <Depth p={p} depth={-18}>
+          <RepCard />
+        </Depth>
       </Float>
-      <Float delay={1.2} className="absolute left-[5%] top-[66%]">
-        <RunCard />
+      <Float delay={1.35} className="absolute left-[6%] top-[64%]">
+        <Depth p={p} depth={-10}>
+          <LeaderCard />
+        </Depth>
       </Float>
-      <Float delay={1.05} className="absolute right-[4%] top-[17%]">
-        <StreakCard />
+      <Float delay={1.05} className="absolute right-[4%] top-[16%]">
+        <Depth p={p} depth={14}>
+          <StreakCard />
+        </Depth>
+      </Float>
+      <Float delay={1.2} className="absolute right-[3%] top-[63%]">
+        <Depth p={p} depth={22}>
+          <RunCard />
+        </Depth>
       </Float>
     </div>
   );
 }
 
-/** Two compact cards in a row under the button — screens below xl. */
+/** Four compact cards in a 2 × 2 grid under the button — below xl. */
 export function HeroWidgetsRow() {
   return (
-    <div className="pointer-events-none mt-10 flex origin-top items-stretch justify-center gap-3 max-[399px]:scale-[0.88] max-[359px]:scale-[0.8] xl:hidden" aria-hidden>
-      <Float delay={0.9}>
+    <div
+      className="pointer-events-none mx-auto mt-10 grid w-full max-w-[360px] grid-cols-2 gap-3 max-[359px]:-mx-2 max-[359px]:w-[calc(100%+1rem)] max-[359px]:gap-2 sm:max-w-[420px] xl:hidden"
+      aria-hidden
+    >
+      <Float delay={0.9} className="h-full">
         <RepCard compact />
       </Float>
-      <Float delay={1.05}>
+      <Float delay={1.05} className="h-full">
         <StreakCard compact />
+      </Float>
+      <Float delay={1.2} className="h-full">
+        <LeaderCard compact />
+      </Float>
+      <Float delay={1.35} className="h-full">
+        <RunCard compact />
       </Float>
     </div>
   );
