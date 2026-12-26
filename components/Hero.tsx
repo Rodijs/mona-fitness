@@ -61,6 +61,12 @@ export default function Hero() {
           transition={{ duration: 6, ease: [0.16, 1, 0.3, 1] }}
           className="absolute inset-0"
         >
+          {/* after the zoom-in, a slow endless drift keeps the photo alive */}
+          <motion.div
+            className="absolute inset-0"
+            animate={reduce ? undefined : { scale: [1, 1.045, 1], x: [0, -14, 0] }}
+            transition={{ duration: 26, repeat: Infinity, ease: "easeInOut", delay: 6 }}
+          >
           <picture>
             <source media={WIDE_MEDIA} srcSet={heroWide} />
             <img
@@ -70,7 +76,18 @@ export default function Hero() {
               className="absolute inset-0 h-full w-full object-cover object-[68%_42%] [@media(min-width:1024px)_and_(min-aspect-ratio:3/2)]:object-right"
             />
           </picture>
+          </motion.div>
         </motion.div>
+
+        {/* soft lime light breathing behind the headline */}
+        {!reduce && (
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-[42%] h-[46vh] w-[70vw] max-w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-[90px]"
+            animate={{ opacity: [0.35, 0.8, 0.35], scale: [0.92, 1.06, 0.92] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          />
+        )}
 
         {/* legibility gradients */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/25 to-black/55" />
@@ -175,6 +192,25 @@ export default function Hero() {
             <HeroWidgetsRow />
           </motion.div>
         </motion.div>
+
+        {/* scroll cue */}
+        <motion.a
+          href="#about"
+          aria-label="Scroll to What is MONA"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.2, duration: 0.8 }}
+          className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/55 transition-colors hover:text-white xl:flex"
+        >
+          Scroll
+          <span className="flex h-9 w-5 justify-center rounded-full border border-white/35 pt-1.5">
+            <motion.span
+              className="h-1.5 w-1 rounded-full bg-accent"
+              animate={reduce ? undefined : { y: [0, 12, 0], opacity: [1, 0.2, 1] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </span>
+        </motion.a>
       </div>
     </section>
   );
