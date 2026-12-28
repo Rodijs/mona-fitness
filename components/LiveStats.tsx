@@ -972,18 +972,22 @@ function MindWidget({ m, on }: { m: MindStats; on: boolean }) {
 
 // ------------------------------------------------------------------ section
 
-/** Green "Ready to Join?" button: opens MONA on the App Store (launch,
+/** "Ready to move together?" and the green "Join MONA" button: opens MONA on the App Store (launch,
  *  27 Dec 2026 — it used to glide up to the waitlist form). */
 function JoinCTA() {
   const reduce = useReducedMotion();
   return (
     <motion.div
-      className="mt-12 flex justify-center"
+      className="mt-20 flex flex-col items-center text-center sm:mt-24"
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.6, ease: EASE }}
     >
+      <h2 className="mb-7 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        Ready to{" "}
+        <span className="font-serif font-medium italic text-gradient">move together?</span>
+      </h2>
       <motion.a
         href={APP_STORE_URL}
         target="_blank"
@@ -1002,7 +1006,7 @@ function JoinCTA() {
             transition={{ duration: 1.2, ease: "easeInOut", repeat: Infinity, repeatDelay: 3.2 }}
           />
         )}
-        <span className="relative">Get MONA — free</span>
+        <span className="relative">Join MONA</span>
         <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-black text-accent transition-transform duration-300 group-hover:-translate-y-0.5">
           <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden>
             <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
