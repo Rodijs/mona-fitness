@@ -5,6 +5,9 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 
 /** MONA on the App Store (Apple ID 6832727367) — live since 27 Dec 2026. */
 export const APP_STORE_URL = "https://apps.apple.com/app/id6832727367";
+/** Official "Download on the App Store" badge (Apple's marketing tools). */
+const APP_STORE_BADGE =
+  "https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us";
 
 // Hero photo. Phones and tablets get the original photo. Large landscape
 // screens (laptops, desktops) get a wider copy — soft, out-of-focus
@@ -154,39 +157,28 @@ export default function Hero() {
             progress — one workout at a time.
           </motion.p>
 
-          <motion.div
-            variants={item}
-            id="join"
-            className="mt-8 flex w-full flex-col items-center gap-3"
-          >
-            <motion.a
+          {/* Apple's own badge, straight from Apple. Their guidelines: one per
+              layout, never redrawn, animated or given effects — so no fade-in,
+              hover zoom or glow here. */}
+          <div id="join" className="mt-8 flex w-full flex-col items-center gap-4">
+            <a
               href={APP_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
               data-testid="hero-app-store"
-              whileHover={reduce ? undefined : { y: -2, scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="group relative inline-flex items-center gap-3 overflow-hidden whitespace-nowrap rounded-full bg-accent py-3 pl-7 pr-3 text-sm font-bold text-black max-[374px]:gap-2 max-[374px]:pl-5 max-[374px]:text-[13px] shadow-[0_14px_44px_-10px_rgba(200,255,61,0.7)] outline-none ring-accent/40 focus-visible:ring-4 sm:text-base"
+              className="rounded-[10px] outline-none focus-visible:ring-4 focus-visible:ring-accent/60"
             >
-              {/* light sweeping across every few seconds */}
-              {!reduce && (
-                <motion.span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/70 to-transparent"
-                  initial={{ x: "-150%" }}
-                  animate={{ x: "400%" }}
-                  transition={{ duration: 1.2, ease: "easeInOut", repeat: Infinity, repeatDelay: 3.2, delay: 1.6 }}
-                />
-              )}
-              <span className="relative">Download free on the App Store</span>
-              <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-black text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden>
-                  <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-            </motion.a>
+              {/* eslint-disable-next-line @next/next/no-img-element -- Apple's SVG, unchanged */}
+              <img
+                src={APP_STORE_BADGE}
+                alt="Download on the App Store"
+                width={180}
+                height={60}
+                className="h-[60px] w-auto text-sm font-bold text-white"
+              />
+            </a>
             <p className="text-xs text-white/60">For iPhone · Free · English &amp; Latvian</p>
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* scroll cue */}
