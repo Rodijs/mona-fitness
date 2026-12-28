@@ -16,6 +16,14 @@ export default function FeaturedOn() {
           Featured on
         </h2>
         <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+          <li className={`${BADGE_ITEM} [&_img]:h-9 [&_img]:w-auto`}>
+            {/* Product Hunt's follow badge; its HTML entities written as plain
+                characters and its fixed 250×54 size scaled to the row height. */}
+            <a href="https://www.producthunt.com/products/mona-fitness?utm_source=badge-follow&utm_medium=badge&utm_source=badge-mona-fitness" target="_blank" rel="noopener">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=1401478&theme=neutral" alt="MONA Fitness - Workout challenges with friends, reps counted by camera | Product Hunt" width="250" height="54" />
+            </a>
+          </li>
           <li
             className={`${BADGE_ITEM} [&_a]:flex [&_a]:h-9 [&_a]:items-center [&_a]:rounded-[10px] [&_a]:border-2 [&_a]:border-[#2f2f2f] [&_a]:bg-white [&_a]:px-3 [&_img]:h-[22px] [&_img]:w-auto`}
           >
