@@ -60,6 +60,13 @@ export default function FeaturedOn() {
               <img src="https://althunt.io/api/badge/mona-fitness-vs-gymrat.svg?style=featured&theme=light" alt="Featured on AltHunt" width="168" height="36" />
             </a>
           </li>
+          <li className={`${BADGE_ITEM} [&_img]:h-9 [&_img]:w-auto`}>
+            {/* SaaSBottle's badge, kept unchanged apart from JSX syntax. */}
+            <a href="https://www.saasbottle.com" target="_blank" rel="noopener">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://www.saasbottle.com/badges/featured-light.svg" alt="Featured on SaaSBottle" width="220" height="54" />
+            </a>
+          </li>
         </ul>
       </div>
     </section>
