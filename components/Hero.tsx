@@ -157,28 +157,39 @@ export default function Hero() {
             progress — one workout at a time.
           </motion.p>
 
-          {/* Apple's own badge, straight from Apple. Their guidelines: one per
-              layout, never redrawn, animated or given effects — so no fade-in,
-              hover zoom or glow here. */}
-          <div id="join" className="mt-8 flex w-full flex-col items-center gap-4">
+          {/* Apple's own badge, straight from Apple and never altered (their
+              guidelines: no redrawing, tilting or effects on the badge itself).
+              The motion lives around it: it rises in with the text, a soft
+              lime light breathes behind it, and brightens on hover. */}
+          <motion.div variants={item} id="join" className="mt-8 flex w-full flex-col items-center">
             <a
               href={APP_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
               data-testid="hero-app-store"
-              className="rounded-[10px] outline-none focus-visible:ring-4 focus-visible:ring-accent/60"
+              className="group relative rounded-[10px] outline-none focus-visible:ring-4 focus-visible:ring-accent/60"
             >
+              <motion.span
+                aria-hidden
+                className="pointer-events-none absolute -inset-4 rounded-[24px] bg-accent/55 blur-xl transition-opacity duration-300 group-hover:!opacity-100 group-focus-visible:!opacity-100"
+                initial={{ opacity: 0 }}
+                animate={reduce ? { opacity: 0.25 } : { opacity: [0.12, 0.38, 0.12] }}
+                transition={
+                  reduce
+                    ? { duration: 0.6, delay: 1 }
+                    : { duration: 3.2, delay: 1, repeat: Infinity, ease: "easeInOut" }
+                }
+              />
               {/* eslint-disable-next-line @next/next/no-img-element -- Apple's SVG, unchanged */}
               <img
                 src={APP_STORE_BADGE}
                 alt="Download on the App Store"
                 width={180}
                 height={60}
-                className="h-[60px] w-auto text-sm font-bold text-white"
+                className="relative h-[60px] w-auto text-sm font-bold text-white"
               />
             </a>
-            <p className="text-xs text-white/60">For iPhone · Free · English &amp; Latvian</p>
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* scroll cue */}

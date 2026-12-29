@@ -985,8 +985,8 @@ function JoinCTA() {
       transition={{ duration: 0.6, ease: EASE }}
     >
       <h2 className="mb-7 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-        Ready to{" "}
-        <span className="font-serif font-medium italic text-gradient">move together?</span>
+        Ready to move{" "}
+        <span className="font-serif font-medium italic text-gradient">together?</span>
       </h2>
       <motion.a
         href={APP_STORE_URL}
