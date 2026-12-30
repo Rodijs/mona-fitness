@@ -7,8 +7,8 @@
 
 import { SUPPORT_EMAIL } from "./contact";
 
-export const PRIVACY_VERSION = "1.18";
-export const PRIVACY_UPDATED = "9 November 2026";
+export const PRIVACY_VERSION = "1.19";
+export const PRIVACY_UPDATED = "30 December 2026";
 export const PRIVACY_CONTACT = SUPPORT_EMAIL;
 
 export type PolicyBlock =
@@ -172,7 +172,12 @@ export const SECTIONS: PolicySection[] = [
       {
         t: "p",
         lead: "Apple Health (iPhone app).",
-        text: "If you tap “Connect Health” on Home and allow it, MONA reads your step count from Apple Health to show today's steps. It only reads steps, never writes anything to Apple Health, and the steps stay on your phone — they are not sent to MONA's servers, used for advertising or marketing, or shared with anyone. You can turn it off any time in the Health app (Profile → Apps → MONA).",
+        text: "If you tap “Connect Health” on Home and allow it, MONA reads your step count from Apple Health to show today's steps. It never writes anything to Apple Health. The steps stay on your phone unless you agree to share them with a Steps challenge (below), and they are never used for advertising or marketing. You can turn it off any time in the Health app (Profile → Apps → MONA).",
+      },
+      {
+        t: "p",
+        lead: "Steps challenges (iPhone app).",
+        text: "If you join a Steps challenge and tap “Yes, share my steps”, MONA saves your step total for each day of that challenge to your account, from the day you joined. Only steps from your iPhone and your watch are used. Other people in that challenge see your name, how many days you reached the goal and your total steps, and get a note when you reach the day's goal. They don't see your steps day by day, and the admin tool doesn't show them. You can stop any time with the i button on the challenge; that, leaving the challenge or deleting your account deletes the steps you shared.",
       },
       {
         t: "p",
